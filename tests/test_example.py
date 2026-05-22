@@ -45,10 +45,10 @@ def mcp():
 @pytest.mark.asyncio
 async def test_get_issue_valid(mcp):
     async with Client(mcp) as client:
-        result = await client.call_tool_mcp("get_issue", {"issue_key": "DEV-1"})
+        result = await client.call_tool_mcp("get_issue", {"issue_key": "SCRUM-1"})
         assert result.isError is False
         assert result.structuredContent is not None
-        assert result.structuredContent["key"] == "DEV-1"
+        assert result.structuredContent["key"] == "SCRUM-1"
         assert "summary" in result.structuredContent
         assert "status" in result.structuredContent
 

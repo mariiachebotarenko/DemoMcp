@@ -21,10 +21,10 @@ def register(mcp: FastMCP) -> None:
         Returns:
             List of comments with id, author and text.
         """
-        if not issue_key:
+        if not issue_key or not issue_key.strip():
             raise ToolError("issue_key cannot be empty")
         
-        cleaned_key = issue_key.upper()
+        cleaned_key = issue_key.strip().upper()
         if not re.match(r"^[A-Z]+-\d+$", cleaned_key):
             raise ToolError(
                 f"Invalid issue key format: '{issue_key}'. Expected format like 'DEV-1'"

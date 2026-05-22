@@ -21,7 +21,7 @@ class IssueKeySchema(BaseModel):
 class CreateIssueSchema(BaseModel):
     summary: str = Field(min_length=1, max_length=255)
     description: str = Field(default="", max_length=10_000)
-    issue_type: str = Field(default="Story")
+    issue_type: str = Field(default="Task")
 
     @field_validator("issue_type")
     @classmethod
